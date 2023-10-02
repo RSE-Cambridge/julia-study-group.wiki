@@ -5,6 +5,10 @@ General learning resources:
 - [The Julia Programming Language Documentation](https://docs.julialang.org/en/v1/)
 - [Computational Thinking MIT](https://computationalthinking.mit.edu/Fall23/)
 
+Books:
+
+- [Hands On Design Patterns and Best Practices with Julia (Packt)](https://github.com/PacktPublishing/Hands-on-Design-Patterns-and-Best-Practices-with-Julia): this book is a little outdated now, but still an excellent resource for some of the core Julia idioms.
+
 Some more recommended applied resources:
 
 - [CSCS Julia GPU Course (GitHub)](https://github.com/omlins/julia-gpu-course): introduction to GPU array programming, kernel programming, multi-GPU computing, code reflection and introspection, with excercises and video links.
