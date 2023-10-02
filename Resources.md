@@ -9,6 +9,7 @@ Some more recommended applied resources:
 
 - [CSCS Julia GPU Course (GitHub)](https://github.com/omlins/julia-gpu-course): introduction to GPU array programming, kernel programming, multi-GPU computing, code reflection and introspection, with excercises and video links.
 - [What scientists must know about hardware to write fast code (Blog)](https://viralinstruction.com/posts/hardware/): a deep dive into some performance case studies with Julia.
+- [GPU Programming in Julia Workshop (YouTube)](https://www.youtube.com/watch?v=Hz9IMJuW5hU)
 
 These three workshops are all lead by Carsten Bauer, and are largely covering similar material, but with slightly different focuses. The recommendation is to pick and choose days that are of interest:
 
@@ -21,6 +22,7 @@ Other useful links:
 - [Pluto.jl](https://github.com/fonsp/Pluto.jl): a reactive form of Jupyter Notebooks. Many tutorial resources make use of Pluto notebooks, including the Computational Thinking MIT course.
 - [Bridging HPC Communities through Julia (arXiv)](https://arxiv.org/abs/2211.02740)
 - [Julia for HPC Birds of a Feather @ SC22 (GitHub)](https://github.com/JuliaParallel/julia-hpc-bof-sc22)
+- [Julia for HPC webinar (YouTube)](https://www.youtube.com/watch?v=QhX8l9nDRQE): walks through a little of the GPU programming ecosystem in Julia. Effectively a crash-course version of the above GPU workshops. 
 
 ## Jack's initial list
 
