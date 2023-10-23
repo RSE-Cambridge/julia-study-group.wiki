@@ -103,7 +103,7 @@ search: sort sort! sortperm sortperm! sortslices insorted Cshort issorted QuickS
 
 ## The Julia Compiler and Runtime
 
-![](./from_source_to_native.png)
+![](assets/from_source_to_native.png)
 
 - Image from Carsten Bauer
 
@@ -818,7 +818,7 @@ Other useful packages:
 
 ## Gotchas and things I don't like
 
-![](./c++-julia-meme.png)
+![](assets/c++-julia-meme.png)
 
 - Type stability is still a bit of a pain in big call stacks
 - Error printing and stack traces can be atrocious
