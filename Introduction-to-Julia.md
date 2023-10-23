@@ -760,6 +760,35 @@ Threads.@threads for i in eachindex(first(storage))
 end
 ```
 
+### GPU programming
+
+Kernel programming with [KernelAbstractions.jl](https://github.com/JuliaGPU/KernelAbstractions.jl)
+
+```julia
+# i'm on a M1 mac so
+using Metal, KernelAbstractions
+
+@kernel function mul2_kernel(A)
+  I = @index(Global) # threadId.x
+  A[I] = 2 * A[I]
+end
+
+A = MtlArray(ones(Float32, 1024, 1024))
+
+backend = get_backend(A)
+kernel = mul2_kernel(backend, 64) # work group size = 64
+kernel(A, ndrange=size(A))
+KernelAbstractions.synchronize(backend)
+@show all(A .== 2.0f0)
+```
+
+- Supports CUDA, ROCm, oneAPI, Metal
+- Compiles the LLVM IR that the Julia compiler generates into device specific code
+
+Array-based GPU programming with e.g. [GPUArrays.jl](https://github.com/JuliaGPU/GPUArrays.jl)
+
+Implementation heterogeneity/homogeneity via things like [Adapt.jl](https://github.com/JuliaGPU/Adapt.jl)
+
 ## FFI, working with C/Fortran code, and BinaryBuilder.jl
 
 - [Calling C and Fortran Code (Julia Docs)](https://docs.julialang.org/en/v1/manual/calling-c-and-fortran-code/)
@@ -808,6 +837,7 @@ UnicodePlots.lineplot(x, y, canvas = DotCanvas)
 - [JuliaFormatter.jl](https://github.com/domluna/JuliaFormatter.jl): code formatter
 - [Revise.jl](https://github.com/timholy/Revise.jl): automatically loaded by the VSCode extension
 - [FlameGraphs.jl](https://github.com/timholy/FlameGraphs.jl): for profiling
+- [ForwardDiff.jl](https://github.com/JuliaDiff/ForwardDiff.jl): forward mode automatic differentiation
 
 Other useful packages:
 
@@ -831,3 +861,6 @@ Other useful packages:
 
 - [Julia Performance Tips (Julia Docs)](https://docs.julialang.org/en/v1/manual/performance-tips/)
 - [Chris Rackauckas's blog](https://www.stochasticlifestyle.com/)
+
+Re: reproducibility 
+> _Project.toml and Manifest.toml available on reasonable request to the authors :p_
