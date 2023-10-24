@@ -116,7 +116,7 @@ search: sort sort! sortperm sortperm! sortslices insorted Cshort issorted QuickS
 Solve for the two roots of the quadratic equation ``ax^2 + bx + c`` using the quadratic formula.
 """
 function quadratic_solve(a, b, c)
-    Δ = b^2 - 4a * c
+    Δ = √(b^2 - 4a * c)
     root1 = (-b + Δ) / (2a)
     root2 = (-b - Δ) / (2a)
     return (root1, root2)
